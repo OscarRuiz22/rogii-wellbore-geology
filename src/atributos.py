@@ -13,13 +13,18 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .alineacion import alinea_gr
 from .datos import RAIZ, carga_pozo, lista_pozos, zona_evaluacion
 
 VENTANA_PEND = 200   # renglones (~ft) para medir pendientes en la zona conocida
 
 
-def atributos_pozo(h, t, pozo, paso=1):
-    """DataFrame con un renglon cada `paso` renglones de la zona a predecir."""
+def atributos_pozo(h, t, pozo, paso=1, params_alin=None):
+    """DataFrame con un renglon cada `paso` renglones de la zona a predecir.
+
+    Si `params_alin` no es None, agrega los atributos de alineacion GR-typewell
+    (src/alineacion.py); {} usa los parametros por defecto.
+    """
     n = len(h)
     i0, ult = zona_evaluacion(h)
     md, z, x, y = (h[c].to_numpy(float) for c in ("MD", "X", "Y", "Z"))
@@ -77,6 +82,12 @@ def atributos_pozo(h, t, pozo, paso=1):
         "tw_arriba": tw_max - ult,
         "tw_abajo": ult - tw_min,
     })
+    if params_alin is not None:
+        al = alinea_gr(h, t, **params_alin)
+        d["tvt_alin"] = al["tvt"][idx - i0]
+        d["delta_alin"] = d["tvt_alin"] - ult
+        d["res_alin"] = al["res"][idx - i0]
+        d["corr_cal"], d["b_cal"], d["sigma_cal"] = al["corr"], al["b"], al["sigma"]
     d["dxy"] = np.hypot(d["dx"], d["dy"])
     d["gr_dif"] = d["gr_s51"] - gr_med_k
     if "TVT" in h and h["TVT"].iloc[idx].notna().all():
@@ -84,6 +95,8 @@ def atributos_pozo(h, t, pozo, paso=1):
         d["delta"] = d["tvt"] - ult
     return d
 
+
+COLUMNAS_ALIN = ["delta_alin", "res_alin", "corr_cal", "b_cal", "sigma_cal"]
 
 COLUMNAS_BASE = [
     "i_rel", "frac_pos", "n", "i0", "d_md", "dz", "dx", "dy", "dxy", "inc_loc",
@@ -93,15 +106,17 @@ COLUMNAS_BASE = [
 ]
 
 
-def tabla_atributos(split="train", paso=10, raiz=RAIZ, cache=None):
+def tabla_atributos(split="train", paso=10, raiz=RAIZ, cache=None, params_alin=None, max_pozos=None):
     """Atributos de todos los pozos. Si `cache` existe, se lee de ahi."""
     if cache is not None and Path(cache).exists():
         return pd.read_parquet(cache)
     partes = []
     pozos = lista_pozos(split, raiz)
+    if max_pozos:
+        pozos = pozos[:max_pozos]
     for k, p in enumerate(pozos):
         h, t = carga_pozo(p, split, raiz)
-        partes.append(atributos_pozo(h, t, p, paso))
+        partes.append(atributos_pozo(h, t, p, paso, params_alin))
         if (k + 1) % 100 == 0:
             print(k + 1, "pozos")
     tabla = pd.concat(partes, ignore_index=True)
