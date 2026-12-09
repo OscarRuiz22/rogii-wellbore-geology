@@ -1,1 +1,10 @@
 id,fecha,descripcion,atributos,modelo,hiperparametros,rmse_validacion,rmse_lb_publico,notas
+1,2026-12-08,Linea base A: repetir ultimo TVT conocido,ninguno,regla,-,15.9015,,RMSE sobre renglones muestreados (1 de cada 10)
+2,2026-12-08,Linea base C: extrapolar pendiente de TVT conocida,"pend_tvt_conocida, d_md",regla,-,120.7339,,
+3,2026-12-08,"LightGBM sobre delta, atributos de geometria + GR + typewell",COLUMNAS_BASE (24),LightGBM,"{'n_estimators': 400, 'learning_rate': 0.05, 'num_leaves': 63, 'min_child_samples': 100}",14.8255,,"validacion cruzada por pozo, 5 folds, semilla 0"
+4,2026-12-08,M1b: todos los atributos + regularizacion fuerte,24 atributos,LightGBM,"{'num_leaves': 15, 'min_child_samples': 3000, 'n_estimators': 300, 'learning_rate': 0.03}",14.9276,,"por fold: [17.6, 14.4, 15.01, 13.12, 14.03]"
+5,2026-12-08,"M2: solo atributos relativos, params base",15 atributos,LightGBM,base,15.359,,"por fold: [18.2, 14.33, 15.07, 14.32, 14.47]"
+6,2026-12-08,M3: solo relativos + regularizacion fuerte,15 atributos,LightGBM,"{'num_leaves': 15, 'min_child_samples': 3000, 'n_estimators': 300, 'learning_rate': 0.03}",15.3072,,"por fold: [18.16, 14.49, 15.21, 13.65, 14.55]"
+7,2026-12-08,M1b: todos los atributos + regularizacion fuerte,24 atributos,LightGBM,"{'num_leaves': 15, 'min_child_samples': 3000, 'n_estimators': 300, 'learning_rate': 0.03}",14.9276,,"por fold: [17.6, 14.4, 15.01, 13.12, 14.03]"
+8,2026-12-08,"M2: solo atributos relativos, params base",15 atributos,LightGBM,base,15.359,,"por fold: [18.2, 14.33, 15.07, 14.32, 14.47]"
+9,2026-12-08,M3: solo relativos + regularizacion fuerte,15 atributos,LightGBM,"{'num_leaves': 15, 'min_child_samples': 3000, 'n_estimators': 300, 'learning_rate': 0.03}",15.3072,,"por fold: [18.16, 14.49, 15.21, 13.65, 14.55]"
