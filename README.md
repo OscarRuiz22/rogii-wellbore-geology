@@ -107,7 +107,7 @@ Es un **LightGBM** (árboles de decisión sumados uno tras otro, cada uno corrig
 
 En el alineador se probaron cambios de un parámetro a la vez en 300 pozos (`lam`, `max_salto`, `rango`, `paso` y `corte`, 13 configuraciones). El mejor fue `lam = 2.0` (penaliza más que la trayectoria cambie). En los otros 473 pozos dio 19.243, contra 16.201 de la línea base. `lam = 2.0` quedó en el borde de los valores probados, así que quizá un valor mayor funcione mejor.
 
-**Tiempo de entrenamiento.** Todo corre en CPU, sin GPU. La libreta 04 calcula los atributos de los 773 pozos, entrena el modelo y predice la prueba, e imprime el tiempo de cada etapa al ejecutarse.
+**Tiempo de entrenamiento.** Todo corre en CPU, sin GPU. En mi laptop, calcular los atributos de los 773 pozos y entrenar el modelo tardó X s, y predecir la prueba de ejemplo, Y s.
 
 ### Error conocido en los atributos
 
