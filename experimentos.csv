@@ -10,3 +10,4 @@ id,fecha,descripcion,atributos,modelo,hiperparametros,rmse_validacion,rmse_lb_pu
 9,2026-12-08,M3: solo relativos + regularizacion fuerte,15 atributos,LightGBM,"{'num_leaves': 15, 'min_child_samples': 3000, 'n_estimators': 300, 'learning_rate': 0.03}",15.3072,,"por fold: [18.16, 14.49, 15.21, 13.65, 14.55]"
 10,2026-12-08,"Alineacion GR-typewell (Viterbi) como prediccion directa, pozos reservados",ninguno (solo GR vs typewell),programacion dinamica,{'lam': 2.0},19.2431,,hiperparametros elegidos en 300 pozos; regla A en los mismos: 16.201
 11,2026-12-08,LightGBM con atributos de alineacion GR-typewell,COLUMNAS_BASE + 5 de alineacion,LightGBM,PARAMS_BASE,14.2949,,CV por pozo 5 folds; M1 sin alineacion en la misma tabla: 14.825; alineador directo: 18.941
+12,2026-12-09,Envio 2 a Kaggle: M4 final,COLUMNAS_BASE + 5 de alineacion,LightGBM,"PARAMS_BASE, lam=2.0",14.295,14.167,privado 14.395
